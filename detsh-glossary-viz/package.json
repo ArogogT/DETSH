@@ -1,0 +1,82 @@
+{
+  "name": "detsh-glossary-viz",
+  "displayName": "DETSH 术语表可视化",
+  "description": "可视化 Markdown 术语表的层级结构与引用关系：树状总览、术语细节、引用/被引跳转，并随文档编辑实时刷新。",
+  "version": "0.1.0",
+  "publisher": "detsh",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "glossary",
+    "术语表",
+    "visualization",
+    "references"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:detshGlossary.openPreview",
+    "onCommand:detshGlossary.refresh"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "detshGlossary.openPreview",
+        "title": "打开术语表可视化",
+        "category": "DETSH",
+        "icon": "$(type-hierarchy-sub)"
+      },
+      {
+        "command": "detshGlossary.refresh",
+        "title": "刷新术语表可视化",
+        "category": "DETSH",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "detshGlossary.openPreview",
+          "when": "editorLangId == markdown",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "detshGlossary.openPreview",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "smoke": "node scripts/extension-smoke.cjs",
+    "preview": "npm run build && node scripts/make-preview.mjs",
+    "ui-check": "npm run preview && node scripts/ui-check.mjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2"
+  }
+}
